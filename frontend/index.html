@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Loan EMI Calculator | Credit Samadhaan</title>
+  <meta
+    name="description"
+    content="Calculate your monthly Personal Loan EMI, total interest payable, and overall repayment cost with Credit Samadhaan's free financial calculator."
+  />
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a
+        href="https://creditsamadhaan.com/"
+        class="brand-logo"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Credit Samadhaan Home"
+      >
+        <span class="brand-primary">Credit</span>
+        <span class="brand-accent">Samadhaan</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a
+          href="https://creditsamadhaan.com/"
+          class="nav-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Home
+        </a>
+        <a
+          href="https://creditsamadhaan.com/services/"
+          class="nav-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Services
+        </a>
+        <a
+          href="https://creditsamadhaan.com/guides/how-to-improve-cibil-score/"
+          class="nav-link nav-link-active"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Money Guides
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Introduction Section -->
+    <section class="intro-section">
+      <div class="container">
+        <span class="tool-badge">FREE FINANCIAL TOOL</span>
+        <h1 class="page-title">Personal Loan EMI Calculator</h1>
+        <p class="page-subtitle">
+          Calculate your monthly loan payment and understand the total cost of borrowing.
+        </p>
+      </div>
+    </section>
+
+    <!-- EMI Calculator Section -->
+    <section class="calculator-section" aria-label="Personal Loan EMI Calculator">
+      <div class="container">
+        <div class="calculator-grid">
+          <!-- Left Column: Loan Details -->
+          <div class="card inputs-card">
+            <div class="card-header">
+              <h2 class="card-title">Loan Details</h2>
+              <button
+                type="button"
+                id="resetButton"
+                class="btn-reset"
+                aria-label="Reset loan inputs to default values"
+              >
+                Reset
+              </button>
+            </div>
+
+            <form id="emiForm" class="emi-form" novalidate>
+              <!-- 1. Loan Amount -->
+              <div class="input-group">
+                <div class="label-row">
+                  <label for="loanAmountInput" class="field-label">Loan Amount</label>
+                  <div class="number-input-wrap">
+                    <span class="input-affix input-prefix" aria-hidden="true">&#8377;</span>
+                    <input
+                      type="number"
+                      id="loanAmountInput"
+                      name="loan_amount"
+                      class="number-input has-prefix"
+                      value="500000"
+                      min="1"
+                      max="1000000000"
+                      step="1000"
+                      inputmode="decimal"
+                      aria-describedby="loanAmountError"
+                    />
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="loanAmountSlider"
+                  class="range-slider"
+                  min="10000"
+                  max="5000000"
+                  step="5000"
+                  value="500000"
+                  aria-label="Loan Amount Slider"
+                />
+                <div class="range-limits">
+                  <span>&#8377;10,000</span>
+                  <span>&#8377;50,00,000</span>
+                </div>
+                <p id="loanAmountError" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <!-- 2. Annual Interest Rate -->
+              <div class="input-group">
+                <div class="label-row">
+                  <label for="interestRateInput" class="field-label">Annual Interest Rate</label>
+                  <div class="number-input-wrap">
+                    <input
+                      type="number"
+                      id="interestRateInput"
+                      name="annual_interest_rate"
+                      class="number-input has-suffix"
+                      value="10"
+                      min="0"
+                      max="100"
+                      step="0.1"
+                      inputmode="decimal"
+                      aria-describedby="interestRateError"
+                    />
+                    <span class="input-affix input-suffix" aria-hidden="true">%</span>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="interestRateSlider"
+                  class="range-slider"
+                  min="0"
+                  max="36"
+                  step="0.1"
+                  value="10"
+                  aria-label="Annual Interest Rate Slider"
+                />
+                <div class="range-limits">
+                  <span>0%</span>
+                  <span>36%</span>
+                </div>
+                <p id="interestRateError" class="field-error" role="alert" hidden></p>
+              </div>
+
+              <!-- 3. Loan Tenure -->
+              <div class="input-group">
+                <div class="label-row">
+                  <label for="tenureInput" class="field-label">Loan Tenure</label>
+                  <div class="tenure-controls">
+                    <div class="number-input-wrap tenure-number-wrap">
+                      <input
+                        type="number"
+                        id="tenureInput"
+                        name="tenure"
+                        class="number-input"
+                        value="5"
+                        min="1"
+                        max="50"
+                        step="1"
+                        inputmode="numeric"
+                        aria-describedby="tenureError"
+                      />
+                    </div>
+                    <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                      <button
+                        type="button"
+                        id="unitYearsBtn"
+                        class="unit-btn active"
+                        data-unit="years"
+                        aria-pressed="true"
+                      >
+                        Years
+                      </button>
+                      <button
+                        type="button"
+                        id="unitMonthsBtn"
+                        class="unit-btn"
+                        data-unit="months"
+                        aria-pressed="false"
+                      >
+                        Months
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <input
+                  type="range"
+                  id="tenureSlider"
+                  class="range-slider"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="5"
+                  aria-label="Loan Tenure Slider"
+                />
+                <div class="range-limits">
+                  <span id="tenureMinLabel">1 Yr</span>
+                  <span id="tenureMaxLabel">30 Yrs</span>
+                </div>
+                <p id="tenureError" class="field-error" role="alert" hidden></p>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Repayment Summary -->
+          <div class="card summary-card" id="summaryCard" aria-live="polite">
+            <div class="card-header">
+              <h2 class="card-title">Repayment Summary</h2>
+              <span id="loadingIndicator" class="loading-pill" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                Calculating...
+              </span>
+              <span id="tenureBadge" class="tenure-badge">60 months</span>
+            </div>
+
+            <!-- API Error Banner -->
+            <div id="apiErrorBanner" class="api-error-banner" role="alert" hidden>
+              <p id="apiErrorMessage" class="api-error-text"></p>
+              <button type="button" id="retryButton" class="btn-retry">Retry</button>
+            </div>
+
+            <!-- Main Highlighted Result -->
+            <div class="emi-highlight" id="emiHighlight">
+              <span class="emi-highlight-label">Monthly EMI</span>
+              <div class="emi-highlight-value" id="monthlyEmiValue">&#8377;10,623.52</div>
+              <span class="emi-highlight-sub">Payable every month for <span id="tenureSummaryText">60 months</span></span>
+            </div>
+
+            <!-- Breakdown Rows -->
+            <dl class="summary-breakdown">
+              <div class="summary-row">
+                <dt class="summary-label">Total Principal Amount</dt>
+                <dd class="summary-value" id="principalValue">&#8377;5,00,000</dd>
+              </div>
+              <div class="summary-row">
+                <dt class="summary-label">Total Interest Payable</dt>
+                <dd class="summary-value summary-value-interest" id="totalInterestValue">&#8377;1,37,411.34</dd>
+              </div>
+              <div class="summary-row summary-row-total">
+                <dt class="summary-label">Total Amount Payable</dt>
+                <dd class="summary-value" id="totalPaymentValue">&#8377;6,37,411.34</dd>
+              </div>
+            </dl>
+
+            <!-- Principal vs Interest Visual Breakdown -->
+            <div class="breakdown-visual">
+              <div class="breakdown-header">
+                <span class="breakdown-title">Principal vs. Interest Breakdown</span>
+              </div>
+              <div
+                class="breakdown-bar"
+                role="img"
+                aria-label="Visual breakdown of principal and interest in total repayment"
+              >
+                <div id="principalBar" class="bar-segment bar-principal" style="width: 78.4%;"></div>
+                <div id="interestBar" class="bar-segment bar-interest" style="width: 21.6%;"></div>
+              </div>
+              <div class="breakdown-legend">
+                <div class="legend-item">
+                  <span class="legend-dot dot-principal" aria-hidden="true"></span>
+                  <span>Principal (<strong id="principalPct">78.4%</strong>)</span>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot dot-interest" aria-hidden="true"></span>
+                  <span>Interest (<strong id="interestPct">21.6%</strong>)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Educational Section -->
+    <section class="education-section" aria-labelledby="educationHeading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="educationHeading" class="section-title">Understanding Your Loan Repayment</h2>
+          <p class="section-subtitle">
+            Plan your borrowing responsibly to protect your monthly cash flow and CIBIL score.
+          </p>
+        </div>
+
+        <div class="education-grid">
+          <article class="edu-card">
+            <h3 class="edu-title">What is an EMI?</h3>
+            <p class="edu-text">
+              An Equated Monthly Instalment (EMI) is the fixed amount you pay your lender each month
+              until your loan is fully repaid. Each EMI covers two parts: a portion of the principal
+              borrowed and the interest charged on the remaining balance.
+            </p>
+          </article>
+
+          <article class="edu-card">
+            <h3 class="edu-title">How does interest affect EMI?</h3>
+            <p class="edu-text">
+              A higher annual interest rate increases both your monthly EMI and your total borrowing
+              cost. While a longer tenure lowers your monthly EMI, it leaves the principal unpaid
+              for more months, which significantly raises the total interest you pay.
+            </p>
+          </article>
+
+          <article class="edu-card">
+            <h3 class="edu-title">Why should you pay EMIs on time?</h3>
+            <p class="edu-text">
+              Your repayment history is the most influential factor in your CIBIL score. Missing or
+              delaying EMIs triggers negative Days Past Due (DPD) entries, attracts late penalties,
+              and makes future loans harder or costlier to obtain. Always borrow an EMI that fits
+              comfortably within your monthly budget.
+            </p>
+          </article>
+        </div>
+
+        <div class="guide-callout">
+          <p>
+            Looking to strengthen your credit profile? Read the
+            <a
+              href="https://creditsamadhaan.com/guides/how-to-improve-cibil-score/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Credit Samadhaan guide on how to improve your CIBIL score</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <span class="brand-primary">Credit</span>
+          <span class="brand-accent">Samadhaan</span>
+        </div>
+        <p class="footer-description">
+          Helping individuals understand credit health, resolve credit report discrepancies, and
+          practice responsible borrowing.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <div class="footer-links">
+          <a
+            href="https://creditsamadhaan.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >creditsamadhaan.com</a>
+          <span aria-hidden="true">&middot;</span>
+          <a
+            href="https://creditsamadhaan.com/guides/how-to-improve-cibil-score/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >CIBIL Score Guide</a>
+        </div>
+        <p class="footer-copy">&copy; 2026 Credit Samadhaan. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
